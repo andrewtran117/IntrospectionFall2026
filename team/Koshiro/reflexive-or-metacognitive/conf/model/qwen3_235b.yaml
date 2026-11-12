@@ -1,0 +1,9 @@
+name: qwen3-235b-a22b
+id: Qwen/Qwen3-235B-A22B-Instruct-2507  # the checkpoint of Macar et al. (2026); it has no thinking mode
+revision: ac9c66cc9b46af7306746a9250f23d47083d689e
+layer: 75  # decoder block counted from 0, as in Macar et al. (2026)
+dtype: bfloat16
+gpus: 8
+memory: 75GiB  # per GPU
+batch: 32  # sequences per forward pass
+template: {}  # use {enable_thinking: false} with the hybrid Qwen/Qwen3-235B-A22B

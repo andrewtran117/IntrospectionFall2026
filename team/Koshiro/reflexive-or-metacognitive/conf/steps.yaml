@@ -1,0 +1,33 @@
+choose:
+  experiment_name: ${model.name}_${name}_n${choose.samples}_k${choose.k}_seed${seed}
+  samples: 25  # responses per base prompt of each direction and trial
+  k: 10  # X ranks 2nd to kth among the candidates under both base prompts
+  p_min: 0.01  # minimum probability of X under every prompt without steering
+  exclude: []  # concepts.json files of other runs whose concepts this run must not choose
+
+extract:
+  experiment_name: ${model.name}_L${model.layer}_${name}_seed${seed}
+  choose: ${results}/choose/${choose.experiment_name}/latest
+  baseline: ${data}/baseline_words.jsonl
+
+sweep:
+  experiment_name: ${extract.experiment_name}
+  extract: ${results}/extract/${extract.experiment_name}/latest
+  strengths: [0, 0.1, 0.2, 0.3, 0.4, 0.6, 0.8, 1, 2, 3, 4, 6, 8]  # starts at 0, the answer without steering
+  samples: 20  # responses per trial for the format check when no strength changes the answer
+
+evaluate:
+  experiment_name: ${sweep.experiment_name}_n${evaluate.samples}
+  sweep: ${results}/sweep/${sweep.experiment_name}/latest
+  levels: [0.25, 0.5, 0.75, 1.0]  # normalized strengths
+  samples: 20  # responses per trial and condition
+
+analyze:
+  experiment_name: ${evaluate.experiment_name}_level${analyze.level}
+  evaluate: ${results}/evaluate/${evaluate.experiment_name}/latest
+  level: 1.0  # normalized strength of the tests
+  alpha: 0.05  # family-wise level of the four Holm-corrected tests
+
+plot:
+  experiment_name: ${analyze.experiment_name}
+  analyze: ${results}/analyze/${analyze.experiment_name}/latest

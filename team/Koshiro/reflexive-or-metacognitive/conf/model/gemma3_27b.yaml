@@ -1,0 +1,9 @@
+name: gemma3-27b
+id: google/gemma-3-27b-it
+revision: 005ad3404e59d6023443cb575daa05336842228a
+layer: 37  # decoder block counted from 0, as in Macar et al. (2026)
+dtype: bfloat16
+gpus: 1
+memory: 75GiB  # per GPU
+batch: 64  # sequences per forward pass
+template: {}  # extra arguments of apply_chat_template

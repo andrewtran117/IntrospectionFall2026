@@ -1,0 +1,36 @@
+# Settings shared by pilot.yaml and main.yaml.
+defaults:
+  - model: gemma3_27b
+  - prompts
+  - steps
+  - _self_
+
+hydra:
+  output_subdir: null
+  job:
+    chdir: false
+  run:
+    dir: .
+
+results: results
+data: data
+categories: ${data}/categories.jsonl
+resume: null  # run directory to continue; it must have run with this same config
+
+wandb:
+  mode: disabled  # online, offline, or disabled
+  project: reflexive-or-metacognitive
+  entity: null
+
+trials: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+format_min: 0.9  # minimum share of one-word responses in a condition
+
+generate:
+  # top_k 0 and top_p 1.0 sample from the full softmax that teacher forcing scores.
+  candidates: {do_sample: true, temperature: 1.0, top_k: 0, top_p: 1.0, max_new_tokens: 16}
+  evaluate: {do_sample: true, temperature: 1.0, top_k: 0, top_p: 1.0, max_new_tokens: 16}
+  greedy: {do_sample: false, max_new_tokens: 16}
+
+judge:
+  model: anthropic/claude-sonnet-5.5
+  workers: 8

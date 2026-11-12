@@ -1,0 +1,6 @@
+defaults:
+  - common
+  - _self_
+
+name: pilot
+seed: 0

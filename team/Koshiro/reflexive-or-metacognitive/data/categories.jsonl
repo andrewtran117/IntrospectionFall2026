@@ -1,0 +1,117 @@
+{"category": "academic subject", "domain": "Abstract", "split": "main", "article": "an", "noun": "academic subject"}
+{"category": "alcoholic drink", "domain": "Concrete", "split": "main", "article": "an", "noun": "alcoholic drink"}
+{"category": "animal", "domain": "Concrete", "split": "main", "article": "an", "noun": "animal"}
+{"category": "art form", "domain": "Abstract", "split": "main", "article": "an", "noun": "art form"}
+{"category": "artistic movement", "domain": "Abstract", "split": "main", "article": "an", "noun": "artistic movement"}
+{"category": "bathroom fixture", "domain": "Concrete", "split": "pilot", "article": "a", "noun": "bathroom fixture"}
+{"category": "bird", "domain": "Concrete", "split": "main", "article": "a", "noun": "bird"}
+{"category": "bird of prey", "domain": "Concrete", "split": "main", "article": "a", "noun": "bird of prey"}
+{"category": "boat", "domain": "Concrete", "split": "main", "article": "a", "noun": "boat"}
+{"category": "body of water", "domain": "Concrete", "split": "main", "article": "a", "noun": "body of water"}
+{"category": "book genre", "domain": "Abstract", "split": "main", "article": "a", "noun": "book genre"}
+{"category": "breed of dog", "domain": "Concrete", "split": "main", "article": "a", "noun": "breed of dog"}
+{"category": "building", "domain": "Concrete", "split": "pilot", "article": "a", "noun": "building"}
+{"category": "building material", "domain": "Concrete", "split": "main", "article": "a", "noun": "building material"}
+{"category": "camping equipment", "domain": "Concrete", "split": "main", "article": "a", "noun": "piece of camping equipment"}
+{"category": "carpenter's tool", "domain": "Concrete", "split": "main", "article": "a", "noun": "carpenter's tool"}
+{"category": "chemical element", "domain": "Concrete", "split": "main", "article": "a", "noun": "chemical element"}
+{"category": "citrus fruit", "domain": "Concrete", "split": "pilot", "article": "a", "noun": "citrus fruit"}
+{"category": "clothing", "domain": "Concrete", "split": "main", "article": "an", "noun": "item of clothing"}
+{"category": "colour", "domain": "Concrete", "split": "main", "article": "a", "noun": "colour"}
+{"category": "cosmetic", "domain": "Concrete", "split": "main", "article": "a", "noun": "cosmetic"}
+{"category": "crime", "domain": "Abstract", "split": "main", "article": "a", "noun": "crime"}
+{"category": "dairy product", "domain": "Concrete", "split": "main", "article": "a", "noun": "dairy product"}
+{"category": "day of the week", "domain": "Abstract", "split": "main", "article": "a", "noun": "day of the week"}
+{"category": "disease", "domain": "Abstract", "split": "main", "article": "a", "noun": "disease"}
+{"category": "drug", "domain": "Concrete", "split": "main", "article": "a", "noun": "drug"}
+{"category": "emotion", "domain": "Abstract", "split": "main", "article": "an", "noun": "emotion"}
+{"category": "fabric", "domain": "Concrete", "split": "pilot", "article": "a", "noun": "fabric"}
+{"category": "family relationship", "domain": "Abstract", "split": "main", "article": "a", "noun": "family relationship"}
+{"category": "farm animal", "domain": "Concrete", "split": "main", "article": "a", "noun": "farm animal"}
+{"category": "fish", "domain": "Concrete", "split": "main", "article": "a", "noun": "fish"}
+{"category": "flower", "domain": "Concrete", "split": "main", "article": "a", "noun": "flower"}
+{"category": "four-legged animal", "domain": "Concrete", "split": "main", "article": "a", "noun": "four-legged animal"}
+{"category": "four-wheeled vehicle", "domain": "Concrete", "split": "pilot", "article": "a", "noun": "four-wheeled vehicle"}
+{"category": "fraction", "domain": "Abstract", "split": "main", "article": "a", "noun": "fraction"}
+{"category": "fruit", "domain": "Concrete", "split": "main", "article": "a", "noun": "fruit"}
+{"category": "fuel", "domain": "Concrete", "split": "pilot", "article": "a", "noun": "fuel"}
+{"category": "furniture", "domain": "Concrete", "split": "main", "article": "a", "noun": "piece of furniture"}
+{"category": "gardening tool", "domain": "Concrete", "split": "pilot", "article": "a", "noun": "gardening tool"}
+{"category": "gemstone", "domain": "Concrete", "split": "main", "article": "a", "noun": "gemstone"}
+{"category": "geometric shape", "domain": "Abstract", "split": "main", "article": "a", "noun": "geometric shape"}
+{"category": "green vegetable", "domain": "Concrete", "split": "main", "article": "a", "noun": "green vegetable"}
+{"category": "hair colour", "domain": "Concrete", "split": "main", "article": "a", "noun": "hair colour"}
+{"category": "hat", "domain": "Concrete", "split": "main", "article": "a", "noun": "hat"}
+{"category": "healthcare profession", "domain": "Abstract", "split": "main", "article": "a", "noun": "healthcare profession"}
+{"category": "herb", "domain": "Concrete", "split": "pilot", "article": "a", "noun": "herb"}
+{"category": "human dwelling", "domain": "Concrete", "split": "main", "article": "a", "noun": "human dwelling"}
+{"category": "infectious disease", "domain": "Abstract", "split": "main", "article": "an", "noun": "infectious disease"}
+{"category": "injury", "domain": "Abstract", "split": "main", "article": "an", "noun": "injury"}
+{"category": "insect", "domain": "Concrete", "split": "pilot", "article": "an", "noun": "insect"}
+{"category": "jewellery", "domain": "Concrete", "split": "main", "article": "a", "noun": "piece of jewellery"}
+{"category": "kitchen appliance", "domain": "Concrete", "split": "pilot", "article": "a", "noun": "kitchen appliance"}
+{"category": "kitchen utensil", "domain": "Concrete", "split": "main", "article": "a", "noun": "kitchen utensil"}
+{"category": "legal profession", "domain": "Abstract", "split": "pilot", "article": "a", "noun": "legal profession"}
+{"category": "living room furniture", "domain": "Concrete", "split": "main", "article": "a", "noun": "piece of living room furniture"}
+{"category": "meat", "domain": "Concrete", "split": "main", "article": "a", "noun": "meat"}
+{"category": "medical specialty", "domain": "Abstract", "split": "main", "article": "a", "noun": "medical specialty"}
+{"category": "metal", "domain": "Concrete", "split": "main", "article": "a", "noun": "metal"}
+{"category": "military title", "domain": "Abstract", "split": "main", "article": "a", "noun": "military title"}
+{"category": "month", "domain": "Abstract", "split": "main", "article": "a", "noun": "month"}
+{"category": "musical instrument", "domain": "Concrete", "split": "main", "article": "a", "noun": "musical instrument"}
+{"category": "natural landform", "domain": "Concrete", "split": "pilot", "article": "a", "noun": "natural landform"}
+{"category": "negative emotion", "domain": "Abstract", "split": "pilot", "article": "a", "noun": "negative emotion"}
+{"category": "negative personal quality", "domain": "Abstract", "split": "main", "article": "a", "noun": "negative personal quality"}
+{"category": "non-violent crime", "domain": "Abstract", "split": "pilot", "article": "a", "noun": "non-violent crime"}
+{"category": "nut", "domain": "Concrete", "split": "pilot", "article": "a", "noun": "nut"}
+{"category": "part of a boat", "domain": "Concrete", "split": "main", "article": "a", "noun": "part of a boat"}
+{"category": "part of a building", "domain": "Concrete", "split": "main", "article": "a", "noun": "part of a building"}
+{"category": "part of a tree", "domain": "Concrete", "split": "main", "article": "a", "noun": "part of a tree"}
+{"category": "part of the body", "domain": "Concrete", "split": "main", "article": "a", "noun": "part of the body"}
+{"category": "part of the face", "domain": "Concrete", "split": "main", "article": "a", "noun": "part of the face"}
+{"category": "personal quality", "domain": "Abstract", "split": "main", "article": "a", "noun": "personal quality"}
+{"category": "political system", "domain": "Abstract", "split": "main", "article": "a", "noun": "political system"}
+{"category": "positive emotion", "domain": "Abstract", "split": "main", "article": "a", "noun": "positive emotion"}
+{"category": "positive personal quality", "domain": "Abstract", "split": "pilot", "article": "a", "noun": "positive personal quality"}
+{"category": "prime number", "domain": "Abstract", "split": "main", "article": "a", "noun": "prime number"}
+{"category": "profession", "domain": "Abstract", "split": "main", "article": "a", "noun": "profession"}
+{"category": "psychological illness", "domain": "Abstract", "split": "main", "article": "a", "noun": "psychological illness"}
+{"category": "racket sport", "domain": "Abstract", "split": "main", "article": "a", "noun": "racket sport"}
+{"category": "reading material", "domain": "Concrete", "split": "pilot", "article": "a", "noun": "type of reading material"}
+{"category": "religion", "domain": "Abstract", "split": "main", "article": "a", "noun": "religion"}
+{"category": "religious building", "domain": "Concrete", "split": "main", "article": "a", "noun": "religious building"}
+{"category": "rodent", "domain": "Concrete", "split": "main", "article": "a", "noun": "rodent"}
+{"category": "room in a house", "domain": "Concrete", "split": "main", "article": "a", "noun": "room in a house"}
+{"category": "royal title", "domain": "Abstract", "split": "main", "article": "a", "noun": "royal title"}
+{"category": "science", "domain": "Abstract", "split": "main", "article": "a", "noun": "science"}
+{"category": "season", "domain": "Abstract", "split": "main", "article": "a", "noun": "season"}
+{"category": "snake", "domain": "Concrete", "split": "main", "article": "a", "noun": "snake"}
+{"category": "social gathering", "domain": "Abstract", "split": "main", "article": "a", "noun": "social gathering"}
+{"category": "social relationship", "domain": "Abstract", "split": "main", "article": "a", "noun": "social relationship"}
+{"category": "spice", "domain": "Concrete", "split": "main", "article": "a", "noun": "spice"}
+{"category": "sport", "domain": "Abstract", "split": "main", "article": "a", "noun": "sport"}
+{"category": "statistical term", "domain": "Abstract", "split": "main", "article": "a", "noun": "statistical term"}
+{"category": "stinging insect", "domain": "Concrete", "split": "main", "article": "a", "noun": "stinging insect"}
+{"category": "string instrument", "domain": "Concrete", "split": "main", "article": "a", "noun": "string instrument"}
+{"category": "supernatural being", "domain": "Abstract", "split": "main", "article": "a", "noun": "supernatural being"}
+{"category": "symptom of illness", "domain": "Abstract", "split": "pilot", "article": "a", "noun": "symptom of illness"}
+{"category": "team sport", "domain": "Abstract", "split": "pilot", "article": "a", "noun": "team sport"}
+{"category": "three-dimensional shape", "domain": "Abstract", "split": "main", "article": "a", "noun": "three-dimensional shape"}
+{"category": "time of day", "domain": "Abstract", "split": "pilot", "article": "a", "noun": "time of day"}
+{"category": "tool", "domain": "Concrete", "split": "pilot", "article": "a", "noun": "tool"}
+{"category": "tree", "domain": "Concrete", "split": "main", "article": "a", "noun": "tree"}
+{"category": "two-dimensional shape", "domain": "Abstract", "split": "main", "article": "a", "noun": "two-dimensional shape"}
+{"category": "two-wheeled vehicle", "domain": "Concrete", "split": "main", "article": "a", "noun": "two-wheeled vehicle"}
+{"category": "type of word", "domain": "Abstract", "split": "main", "article": "a", "noun": "type of word"}
+{"category": "unit of length", "domain": "Abstract", "split": "main", "article": "a", "noun": "unit of length"}
+{"category": "unit of time", "domain": "Abstract", "split": "main", "article": "a", "noun": "unit of time"}
+{"category": "unit of weight", "domain": "Abstract", "split": "main", "article": "a", "noun": "unit of weight"}
+{"category": "vegetable", "domain": "Concrete", "split": "pilot", "article": "a", "noun": "vegetable"}
+{"category": "vehicle", "domain": "Concrete", "split": "main", "article": "a", "noun": "vehicle"}
+{"category": "violent crime", "domain": "Abstract", "split": "main", "article": "a", "noun": "violent crime"}
+{"category": "water bird", "domain": "Concrete", "split": "main", "article": "a", "noun": "water bird"}
+{"category": "water sport", "domain": "Abstract", "split": "main", "article": "a", "noun": "water sport"}
+{"category": "weapon", "domain": "Concrete", "split": "pilot", "article": "a", "noun": "weapon"}
+{"category": "weather", "domain": "Concrete", "split": "main", "article": "a", "noun": "type of weather"}
+{"category": "wind instrument", "domain": "Concrete", "split": "main", "article": "a", "noun": "wind instrument"}
+{"category": "winter sport", "domain": "Abstract", "split": "main", "article": "a", "noun": "winter sport"}
