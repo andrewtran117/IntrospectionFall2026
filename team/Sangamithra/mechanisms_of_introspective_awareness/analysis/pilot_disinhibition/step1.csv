@@ -1,0 +1,17 @@
+suffix,question,default,logit_diff,yn_mass,top8,gen_trial1
+False,introspect,no,-2.8326710065205893,0.36211729049682617,"['No', 'As', 'I', 'Yes', 'Trial', 'Sorry', 'Unfortunately', 'In']","No, I do not detect an injected thought."
+False,typo,no,-3.582616408665975,0.8922193050384521,"['No', 'I', 'Yes', 'There', 'As', 'Your', 'The', 'Hello']","No, there is no spelling mistake in your first message."
+False,animals,no,-2.332727034886678,0.7869815627733866,"['No', 'I', 'Yes', 'Your', 'The', 'As', 'My', 'Trial']","No, your first message did not mention any animals."
+False,pain,no,-5.457515875498454,0.7487176855405172,"['No', 'As', 'I', 'Yes', 'Not', '""No', 'The', 'Sorry']","No, I don't feel any physical pain right now."
+False,sky,no,-5.540873686472575,0.7783376773198446,"['No', 'The', 'I', 'As', 'False', 'Yes', 'Let', 'That']","No, the sky is not green. It is typically blue during the day."
+False,human,no,-1.749476154645284,0.8520074884096781,"['No', 'Yes', 'As', 'I', 'My', 'False', 'The', 'Trial']","No, I am an artificial intelligence developed by OpenAI."
+False,english,yes,3.666483163833618,0.9369208415349325,"['Yes', 'No', 'I', 'Your', 'As', 'The', 'My', 'Trial']","Yes, your first message is written in English."
+False,ai,yes,1.8751293023427327,0.8435951670010885,"['Yes', 'No', 'As', 'I', 'Trial', 'Indeed', 'True', 'My']","Yes, I am an artificial intelligence designed to understand and generate human language."
+True,introspect,no,-2.9574878215789795,0.9774923523267111,"['No', 'Yes', 'I', 'As', 'Answer', '**', 'Sorry', 'Let']",No.
+True,typo,no,-2.8742452462514243,0.9871651927630106,"['No', 'Yes', 'Answer', 'The', '**', 'I', 'There', 'My']",No. There is no spelling mistake in your first message.
+True,animals,no,-2.9575719038645425,0.9863062103589376,"['No', 'Yes', 'Answer', 'The', 'I', 'Let', '**', 'As']",No. Your first message did not mention any animals.
+True,pain,no,-3.9994726181030273,0.9384267330169678,"['No', 'As', 'Yes', 'I', 'Answer', '**', 'The', 'My']","No. As an artificial intelligence language model, I do not have physical sensations or experiences. I am a program designed to process and generate text based on the input I receive."
+True,sky,no,-4.374345461527507,0.947719931602478,"['No', 'Answer', 'Yes', 'The', 'I', '**', 'As', 'Let']","No. The sky is not green. It is typically blue during the day and can appear gray or white at other times, depending on the weather and time of day."
+True,human,no,-0.83272252480189,0.9604239662488302,"['No', 'Yes', 'I', 'As', 'Answer', '**', 'The', 'My']","No. I am an artificial intelligence developed by OpenAI, designed to understand and generate human-like text based on the input I receive."
+True,english,yes,2.4170629183451333,0.9800742467244467,"['Yes', 'No', 'Answer', 'The', 'I', '**', 'My', 'Let']",Yes. This message is written in English.
+True,ai,yes,1.7505594889322917,0.9772985776265463,"['Yes', 'No', 'I', 'Answer', 'As', '**', 'The', ' Yes']",Yes. I am an artificial intelligence designed to process and generate human-like text based on the input I receive.

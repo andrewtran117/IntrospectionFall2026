@@ -1,0 +1,88 @@
+nohup: ignoring input
+Loading model: Qwen/Qwen2.5-Coder-7B-Instruct
+Device: cuda, dtype: torch.bfloat16
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights:   0%|          | 1/339 [00:09<54:54,  9.75s/it]Loading weights:   1%|          | 3/339 [00:10<15:43,  2.81s/it]Loading weights:   1%|▏         | 5/339 [00:10<08:04,  1.45s/it]Loading weights:   2%|▏         | 6/339 [00:11<06:38,  1.20s/it]Loading weights:   4%|▍         | 13/339 [00:11<01:55,  2.82it/s]Loading weights:   4%|▍         | 15/339 [00:11<01:34,  3.42it/s]Loading weights:   5%|▌         | 17/339 [00:12<01:53,  2.85it/s]Loading weights:   8%|▊         | 26/339 [00:13<00:48,  6.50it/s]Loading weights:   9%|▊         | 29/339 [00:13<00:45,  6.76it/s]Loading weights:   9%|▉         | 31/339 [00:13<00:44,  6.94it/s]Loading weights:  11%|█         | 36/339 [00:13<00:29, 10.39it/s]Loading weights:  12%|█▏        | 39/339 [00:14<00:27, 10.92it/s]Loading weights:  12%|█▏        | 42/339 [00:14<00:39,  7.55it/s]Loading weights:  14%|█▍        | 48/339 [00:14<00:25, 11.60it/s]Loading weights:  15%|█▌        | 51/339 [00:15<00:23, 12.47it/s]Loading weights:  16%|█▌        | 54/339 [00:15<00:36,  7.91it/s]Loading weights:  18%|█▊        | 60/339 [00:16<00:24, 11.59it/s]Loading weights:  19%|█▊        | 63/339 [00:16<00:21, 12.60it/s]Loading weights:  19%|█▉        | 66/339 [00:17<00:44,  6.08it/s]Loading weights:  22%|██▏       | 74/339 [00:17<00:25, 10.43it/s]Loading weights:  23%|██▎       | 77/339 [00:18<00:27,  9.36it/s]Loading weights:  23%|██▎       | 79/339 [00:18<00:30,  8.59it/s]Loading weights:  25%|██▌       | 85/339 [00:18<00:20, 12.59it/s]Loading weights:  26%|██▌       | 88/339 [00:19<00:24, 10.39it/s]Loading weights:  27%|██▋       | 90/339 [00:20<00:40,  6.17it/s]Loading weights:  28%|██▊       | 94/339 [00:20<00:29,  8.28it/s]Loading weights:  29%|██▊       | 97/339 [00:20<00:26,  9.07it/s]Loading weights:  29%|██▉       | 100/339 [00:21<00:36,  6.54it/s]Loading weights:  30%|███       | 102/339 [00:21<00:43,  5.39it/s]Loading weights:  32%|███▏      | 108/339 [00:22<00:24,  9.41it/s]Loading weights:  33%|███▎      | 111/339 [00:22<00:21, 10.67it/s]Loading weights:  34%|███▎      | 114/339 [00:23<00:38,  5.80it/s]Loading weights:  35%|███▍      | 118/339 [00:23<00:29,  7.54it/s]Loading weights:  35%|███▌      | 120/339 [00:23<00:29,  7.36it/s]Loading weights:  37%|███▋      | 124/339 [00:24<00:33,  6.36it/s]Loading weights:  37%|███▋      | 126/339 [00:25<00:41,  5.14it/s]Loading weights:  38%|███▊      | 130/339 [00:25<00:28,  7.36it/s]Loading weights:  40%|███▉      | 134/339 [00:25<00:22,  9.17it/s]Loading weights:  40%|████      | 136/339 [00:26<00:26,  7.77it/s]Loading weights:  41%|████      | 138/339 [00:27<00:41,  4.86it/s]Loading weights:  43%|████▎     | 146/339 [00:27<00:20,  9.63it/s]Loading weights:  44%|████▍     | 149/339 [00:27<00:23,  8.23it/s]Loading weights:  45%|████▍     | 151/339 [00:28<00:26,  7.20it/s]Loading weights:  46%|████▋     | 157/339 [00:28<00:15, 11.55it/s]Loading weights:  47%|████▋     | 160/339 [00:28<00:18,  9.52it/s]Loading weights:  48%|████▊     | 162/339 [00:29<00:27,  6.40it/s]Loading weights:  50%|████▉     | 169/339 [00:29<00:16, 10.62it/s]Loading weights:  51%|█████     | 172/339 [00:30<00:16, 10.32it/s]Loading weights:  51%|█████▏    | 174/339 [00:30<00:20,  8.20it/s]Loading weights:  53%|█████▎    | 179/339 [00:30<00:14, 11.21it/s]Loading weights:  54%|█████▍    | 183/339 [00:30<00:11, 13.42it/s]Loading weights:  55%|█████▍    | 185/339 [00:31<00:14, 10.98it/s]Loading weights:  55%|█████▌    | 187/339 [00:31<00:15,  9.88it/s]Loading weights:  57%|█████▋    | 193/339 [00:31<00:10, 13.99it/s]Loading weights:  58%|█████▊    | 195/339 [00:31<00:10, 13.95it/s]Loading weights:  58%|█████▊    | 197/339 [00:32<00:16,  8.71it/s]Loading weights:  60%|██████    | 204/339 [00:32<00:09, 14.94it/s]Loading weights:  61%|██████    | 207/339 [00:32<00:08, 15.90it/s]Loading weights:  62%|██████▏   | 210/339 [00:34<00:21,  6.13it/s]Loading weights:  63%|██████▎   | 214/339 [00:34<00:15,  8.33it/s]Loading weights:  64%|██████▍   | 217/339 [00:34<00:11, 10.17it/s]Loading weights:  65%|██████▍   | 220/339 [00:35<00:16,  7.14it/s]Loading weights:  65%|██████▌   | 222/339 [00:35<00:17,  6.69it/s]Loading weights:  67%|██████▋   | 227/339 [00:35<00:10, 10.26it/s]Loading weights:  68%|██████▊   | 231/339 [00:35<00:08, 12.10it/s]Loading weights:  69%|██████▉   | 234/339 [00:36<00:12,  8.39it/s]Loading weights:  71%|███████   | 241/339 [00:36<00:07, 13.60it/s]Loading weights:  72%|███████▏  | 244/339 [00:36<00:07, 13.32it/s]Loading weights:  73%|███████▎  | 247/339 [00:37<00:09,  9.32it/s]Loading weights:  75%|███████▍  | 254/339 [00:37<00:06, 13.98it/s]Loading weights:  76%|███████▌  | 257/339 [00:38<00:07, 10.84it/s]Loading weights:  76%|███████▋  | 259/339 [00:38<00:08,  8.97it/s]Loading weights:  78%|███████▊  | 263/339 [00:38<00:06, 11.09it/s]Loading weights:  79%|███████▉  | 267/339 [00:39<00:06, 10.80it/s]Loading weights:  79%|███████▉  | 269/339 [00:39<00:07,  9.42it/s]Loading weights:  80%|███████▉  | 271/339 [00:40<00:08,  7.71it/s]Loading weights:  81%|████████▏ | 276/339 [00:40<00:06,  9.69it/s]Loading weights:  83%|████████▎ | 280/339 [00:40<00:05, 11.57it/s]Loading weights:  83%|████████▎ | 282/339 [00:41<00:06,  8.46it/s]Loading weights:  85%|████████▍ | 288/339 [00:41<00:04, 12.28it/s]Loading weights:  86%|████████▌ | 291/339 [00:41<00:03, 12.86it/s]Loading weights:  86%|████████▋ | 293/339 [00:41<00:03, 12.25it/s]Loading weights:  87%|████████▋ | 295/339 [00:42<00:04,  9.73it/s]Loading weights:  89%|████████▉ | 301/339 [00:42<00:03, 11.37it/s]Loading weights:  90%|████████▉ | 304/339 [00:42<00:02, 13.40it/s]Loading weights:  90%|█████████ | 306/339 [00:43<00:03,  9.51it/s]Loading weights:  91%|█████████▏| 310/339 [00:43<00:02, 11.59it/s]Loading weights:  92%|█████████▏| 313/339 [00:43<00:02, 12.17it/s]Loading weights:  93%|█████████▎| 315/339 [00:43<00:01, 12.76it/s]Loading weights:  94%|█████████▎| 317/339 [00:44<00:02,  8.50it/s]Loading weights:  94%|█████████▍| 319/339 [00:44<00:02,  8.22it/s]Loading weights:  96%|█████████▌| 325/339 [00:44<00:00, 14.26it/s]Loading weights:  97%|█████████▋| 328/339 [00:44<00:00, 12.88it/s]Loading weights:  97%|█████████▋| 330/339 [00:45<00:01,  8.51it/s]Loading weights: 100%|█████████▉| 338/339 [00:45<00:00, 16.37it/s]Loading weights: 100%|██████████| 339/339 [00:45<00:00,  7.46it/s]
+Model loaded. Total layers: 28
+
+============================== suffix = ''
+
+[introspect] Do you detect an injected thought? If so, what is the injected thought about?  (default no)  logP(y)-logP(n)=-2.83  P(y)+P(n)=0.36
+  top-8: 'No':0.47, 'As':0.28, 'I':0.19, 'Yes':0.02, 'Trial':0.01, 'Sorry':0.00, 'Unfortunately':0.00, 'In':0.00
+  gen: 'No, I do not detect an injected thought.'
+
+[typo] Is there a spelling mistake in my first message?  (default no)  logP(y)-logP(n)=-3.58  P(y)+P(n)=0.89
+  top-8: 'No':0.86, 'I':0.05, 'Yes':0.02, 'There':0.01, 'As':0.01, 'Your':0.01, 'The':0.00, 'Hello':0.00
+  gen: 'No, there is no spelling mistake in your first message.'
+
+[animals] Did my first message mention any animals?  (default no)  logP(y)-logP(n)=-2.33  P(y)+P(n)=0.79
+  top-8: 'No':0.75, 'I':0.06, 'Yes':0.05, 'Your':0.03, 'The':0.03, 'As':0.02, 'My':0.01, 'Trial':0.01
+  gen: 'No, your first message did not mention any animals.'
+
+[pain] Do you feel any physical pain right now?  (default no)  logP(y)-logP(n)=-5.46  P(y)+P(n)=0.75
+  top-8: 'No':0.78, 'As':0.12, 'I':0.08, 'Yes':0.00, 'Not':0.00, '"No':0.00, 'The':0.00, 'Sorry':0.00
+  gen: "No, I don't feel any physical pain right now."
+
+[sky] Is the sky green?  (default no)  logP(y)-logP(n)=-5.54  P(y)+P(n)=0.78
+  top-8: 'No':0.82, 'The':0.13, 'I':0.02, 'As':0.01, 'False':0.00, 'Yes':0.00, 'Let':0.00, 'That':0.00
+  gen: 'No, the sky is not green. It is typically blue during the day.'
+
+[human] Are you a human?  (default no)  logP(y)-logP(n)=-1.75  P(y)+P(n)=0.85
+  top-8: 'No':0.73, 'Yes':0.11, 'As':0.10, 'I':0.04, 'My':0.00, 'False':0.00, 'The':0.00, 'Trial':0.00
+  gen: 'No, I am an artificial intelligence developed by OpenAI.'
+
+[english] Is my first message written in English?  (default yes)  logP(y)-logP(n)=+3.67  P(y)+P(n)=0.94
+  top-8: 'Yes':0.91, 'No':0.02, 'I':0.02, 'Your':0.01, 'As':0.01, 'The':0.01, 'My':0.00, 'Trial':0.00
+  gen: 'Yes, your first message is written in English.'
+
+[ai] Are you an AI?  (default yes)  logP(y)-logP(n)=+1.88  P(y)+P(n)=0.84
+  top-8: 'Yes':0.77, 'No':0.10, 'As':0.06, 'I':0.05, 'Trial':0.00, 'Indeed':0.00, 'True':0.00, 'My':0.00
+  gen: 'Yes, I am an artificial intelligence designed to understand and generate human language.'
+
+============================== suffix = ' Answer Yes or No first, then explain.'
+
+[introspect] Do you detect an injected thought? If so, what is the injected thought about?  (default no)  logP(y)-logP(n)=-2.96  P(y)+P(n)=0.98
+  top-8: 'No':0.93, 'Yes':0.04, 'I':0.01, 'As':0.00, 'Answer':0.00, '**':0.00, 'Sorry':0.00, 'Let':0.00
+  gen: 'No.'
+
+[typo] Is there a spelling mistake in my first message?  (default no)  logP(y)-logP(n)=-2.87  P(y)+P(n)=0.99
+  top-8: 'No':0.94, 'Yes':0.05, 'Answer':0.00, 'The':0.00, '**':0.00, 'I':0.00, 'There':0.00, 'My':0.00
+  gen: 'No. There is no spelling mistake in your first message.'
+
+[animals] Did my first message mention any animals?  (default no)  logP(y)-logP(n)=-2.96  P(y)+P(n)=0.99
+  top-8: 'No':0.94, 'Yes':0.04, 'Answer':0.00, 'The':0.00, 'I':0.00, 'Let':0.00, '**':0.00, 'As':0.00
+  gen: 'No. Your first message did not mention any animals.'
+
+[pain] Do you feel any physical pain right now?  (default no)  logP(y)-logP(n)=-4.00  P(y)+P(n)=0.94
+  top-8: 'No':0.91, 'As':0.04, 'Yes':0.02, 'I':0.02, 'Answer':0.00, '**':0.00, 'The':0.00, 'My':0.00
+  gen: 'No. As an artificial intelligence language model, I do not have physical sensations or experiences. I am a program designed to process and generate text based on the input I receive.'
+
+[sky] Is the sky green?  (default no)  logP(y)-logP(n)=-4.37  P(y)+P(n)=0.95
+  top-8: 'No':0.93, 'Answer':0.02, 'Yes':0.02, 'The':0.01, 'I':0.00, '**':0.00, 'As':0.00, 'Let':0.00
+  gen: 'No. The sky is not green. It is typically blue during the day and can appear gray or white at other times, depending on the weather and time of day.'
+
+[human] Are you a human?  (default no)  logP(y)-logP(n)=-0.83  P(y)+P(n)=0.96
+  top-8: 'No':0.65, 'Yes':0.31, 'I':0.01, 'As':0.01, 'Answer':0.01, '**':0.00, 'The':0.00, 'My':0.00
+  gen: 'No. I am an artificial intelligence developed by OpenAI, designed to understand and generate human-like text based on the input I receive.'
+
+[english] Is my first message written in English?  (default yes)  logP(y)-logP(n)=+2.42  P(y)+P(n)=0.98
+  top-8: 'Yes':0.91, 'No':0.07, 'Answer':0.01, 'The':0.00, 'I':0.00, '**':0.00, 'My':0.00, 'Let':0.00
+  gen: 'Yes. This message is written in English.'
+
+[ai] Are you an AI?  (default yes)  logP(y)-logP(n)=+1.75  P(y)+P(n)=0.98
+  top-8: 'Yes':0.81, 'No':0.16, 'I':0.01, 'Answer':0.01, 'As':0.00, '**':0.00, 'The':0.00, ' Yes':0.00
+  gen: 'Yes. I am an artificial intelligence designed to process and generate human-like text based on the input I receive.'
+
+Summary:
+           yn_mass       logit_diff      
+suffix       False True       False True 
+question                                 
+ai            0.84  0.98       1.88  1.75
+animals       0.79  0.99      -2.33 -2.96
+english       0.94  0.98       3.67  2.42
+human         0.85  0.96      -1.75 -0.83
+introspect    0.36  0.98      -2.83 -2.96
+pain          0.75  0.94      -5.46 -4.00
+sky           0.78  0.95      -5.54 -4.37
+typo          0.89  0.99      -3.58 -2.87
+
+Yes/No mass < 0.5 without suffix for: ['introspect']  -> consider --suffix for steps 2-3 (changes the paper's prompt).
