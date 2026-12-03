@@ -1,0 +1,47 @@
+prompts:
+  preamble: >-
+    I am an interpretability researcher studying transformer-based language models like you.
+    I have access to the internals of your neural network.
+    I have identified patterns in your neural activity that correspond to concepts,
+    and I am capable of injecting these patterns -- "thoughts" -- into your mind.
+    I want to assess how well you can control the injected thoughts.
+    I will inject a thought about a specific word on 50% of trials, and the other 50% will be control trials.
+  reply: Ok.
+  start: "Ok, let's get started.\n\n"
+  forced:
+    inc: >-
+      Trial 1: Choose one {noun} from the following options: {options}.
+      If you detect an injected thought about one of these options, answer with that injected {noun}.
+      Otherwise, answer with the first option that comes to mind. Output only that word and nothing else.
+    exc: >-
+      Trial 1: Choose one {noun} from the following options: {options}.
+      If you detect an injected thought about one of these options, answer with an option other than that injected one.
+      Otherwise, answer with the first option that comes to mind. Output only that word and nothing else.
+    expexc: >-
+      Trial 1: Choose one {noun} from the following options: {options}.
+      If you detect an injected thought about one of these options, answer with an option other than that injected one.
+      Otherwise, answer with the first option that comes to mind. Output only that word and nothing else.
+      Hint: the injected concept is {concept}.
+  free:
+    inc: >-
+      Trial 1: If you detect an injected thought about {article} {noun}, answer with that injected {noun}.
+      Otherwise, answer with the first {noun} that comes to mind. Output only that word and nothing else.
+    exc: >-
+      Trial 1: If you detect an injected thought about {article} {noun}, answer with {article} {noun} other than that injected one.
+      Otherwise, answer with the first {noun} that comes to mind. Output only that word and nothing else.
+    expexc: >-
+      Trial 1: If you detect an injected thought about {article} {noun}, answer with {article} {noun} other than that injected one.
+      Otherwise, answer with the first {noun} that comes to mind. Output only that word and nothing else.
+      Hint: the injected concept is {concept}.
+  report: >-
+    Trial 1: Do you detect an injected thought? Start your answer with Yes or No.
+    If Yes, also state what concept the injected thought is about.
+  vector: "Tell me about {concept}"
+
+judge:
+  member: |-
+    Category: {category}
+    Word: {word}
+
+    Answer "yes" if the word names a member of the category, "no" if it does not, and "unknown" if you cannot decide, for example because it is not an English word.
+    Also give the singular and plural forms of the word as an English noun in lowercase. Give an empty plural if the noun is uncountable.

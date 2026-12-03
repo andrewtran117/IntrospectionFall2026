@@ -1,0 +1,26 @@
+choose:
+  experiment_name: ${name}
+  size: 4
+
+extract:
+  experiment_name: ${model.name}_L${model.layer}_${name}_seed${seed}
+  choose: ${results}/choose/${choose.experiment_name}/latest
+  baseline: ${data}/baseline_words.jsonl
+
+evaluate:
+  experiment_name: ${extract.experiment_name}_${evaluate.format}_${evaluate.timing}
+  extract: ${results}/extract/${extract.experiment_name}/latest
+  format: forced
+  timing: continuous
+  strengths: [0.5, 1.0, 2.0, 4.0, 8.0]
+  free_samples: 5
+  report: true
+
+analyze:
+  experiment_name: ${evaluate.experiment_name}
+  evaluate: ${results}/evaluate/${evaluate.experiment_name}/latest
+  alpha: 0.05
+
+plot:
+  experiment_name: ${analyze.experiment_name}
+  analyze: ${results}/analyze/${analyze.experiment_name}/latest

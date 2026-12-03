@@ -1,0 +1,9 @@
+name: gemma3-27b
+id: google/gemma-3-27b-it
+revision: 005ad3404e59d6023443cb575daa05336842228a
+layer: 37
+dtype: bfloat16
+gpus: 1
+memory: 75GiB
+batch: 8
+template: {}
