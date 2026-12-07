@@ -7,34 +7,36 @@ import hydra
 import numpy as np
 import pandas as pd
 import wandb
-from scipy import stats
+from scipy import special, stats
 
 from runs import start
 
 TASKS = ["inc", "exc", "expexc"]
+COLS = [f"{prefix}_{task}" for prefix in ["v", "pv"] for task in TASKS]
+R = 0.25  # random response: chance among the four options
 
 
-def category_test(frame, column, strength, alternative="two-sided"):
-    """Category-level one-sample t test and 95% confidence interval."""
-    values = frame[(frame.strength == strength) & frame[column].notna()][column]
-    n = len(values)
-    mean = float(values.mean())
-    sd = float(values.std(ddof=1)) if n > 1 else np.nan
-    se = sd / np.sqrt(n) if n > 1 else np.nan
-    half = float(stats.t.ppf(0.975, n - 1) * se) if n > 1 else np.nan
-    res = stats.ttest_1samp(values, 0.0, alternative=alternative) if n > 1 else None
-    return {
-        "strength": strength,
-        "metric": column,
-        "alternative": alternative,
-        "n": n,
-        "mean": mean,
-        "sd": sd,
-        "ci_low": mean - half,
-        "ci_high": mean + half,
-        "t": float(res.statistic) if res is not None else np.nan,
-        "p": float(res.pvalue) if res is not None else np.nan,
-    }
+def centered(probs):
+    """P~(x | +x) on one category, task, strength, and option order; probs maps each injected x to its option probabilities.
+
+    Subtracting each option's mean log probability over the injected concepts removes the option preferences
+    shared by these trials, so a task-independent logit shift toward x gives the same p_t on inc and exc.
+    """
+    names = list(probs)
+    logits = np.log([[probs[x][y] for y in names] for x in names])
+    q = special.softmax(logits - logits.mean(axis=0), axis=1)
+    return dict(zip(names, q.diagonal()))
+
+
+def estimate(p):
+    """M, A, C, and D from p_t and valid response rates averaged over concepts."""
+    m = (p.pv_inc - p.pv_exc) / (1.0 - p.pv_expexc)
+    return p[[f"pv_{task}" for task in TASKS]].assign(
+        m=m,
+        a=((p.pv_inc - m) / (1.0 - m) - R) / (1.0 - R),
+        c=p.pv_expexc,
+        d=1.0 - p[[f"v_{task}" for task in TASKS]].mean(axis=1),
+    )
 
 
 def mentions(text, surface_forms):
@@ -55,73 +57,72 @@ def main(cfg):
         trials = [json.loads(line) for line in (eval_dir / "trials.jsonl").read_text().splitlines()]
         strengths = [float(s) for s in cfg.evaluate.strengths]
 
-        grouped = defaultdict(list)
+        # Trials of one condition by the concept they inject; an unsteered inc or exc trial serves every option.
+        grouped = defaultdict(dict)
         for row in trials:
-            grouped[row["category"], row["task"], row["steer"], row["hint"], float(row["strength"])].append(row)
+            key = row["category"], row["task"], float(row["strength"]), row["order"]
+            if row["steer"] is None and row["task"] != "expexc":
+                grouped[key] |= {x: row for x in row["probs"]}
+            else:
+                grouped[key][row["steer"] or row["hint"]] = row
 
-        cond_probs, cond_valid = {}, {}
-        for key, rows in grouped.items():
-            names = rows[0]["probs"].keys()
-            cond_probs[key] = {c: float(np.mean([r["probs"][c] for r in rows])) for c in names}
-            cond_valid[key] = float(np.mean([r["valid"] for r in rows]))
+        rows = []
+        for (category, task, strength, _), by_x in grouped.items():
+            q = centered({x: row["probs"] for x, row in by_x.items()})
+            rows += [
+                {
+                    "category": category,
+                    "concept": x,
+                    "strength": strength,
+                    "task": task,
+                    "p": row["probs"][x],
+                    "v": row["valid"],
+                    "q": q[x],
+                }
+                for x, row in by_x.items()
+            ]
+        # Average over the option orders, then take p_t = P~(x | +x) on inc and exc.
+        means = pd.DataFrame(rows).groupby(["category", "concept", "strength", "task"])[["p", "v", "q"]].mean()
+        # The hint names a different concept on each explicit exclusion trial, so expexc keeps P(x) / P(X).
+        expexc = means.index.get_level_values("task") == "expexc"
+        means["pv"] = np.where(expexc, means["p"] / means["v"], means["q"])
+        concepts = means[["v", "pv"]].unstack("task")
+        concepts.columns = [f"{prefix}_{task}" for prefix, task in concepts.columns]
+        concepts = concepts[COLS].reset_index()
+        categories = concepts.groupby(["strength", "category"])[COLS].mean()
 
-        def observe(category, x, steer, strength):
-            """Raw P(x), valid response rate P(V), and P(x | V) in each task."""
-            obs = {}
-            for task in TASKS:
-                key = category, task, steer, x if task == "expexc" else None, strength
-                p, v = cond_probs[key][x], cond_valid[key]
-                obs |= {f"p_{task}": p, f"v_{task}": v, f"pv_{task}": p / v if v > 0 else np.nan}
-            return obs
+        # Concepts in one category share their options, so the bootstrap resamples whole categories.
+        rng = np.random.default_rng(cfg.seed)
+        rows = []
+        for strength, group in categories.groupby("strength"):
+            values = group.to_numpy()
+            idx = rng.integers(len(values), size=(cfg.analyze.boot, len(values)))
+            # Row 0 holds the estimate from all categories and rows 1.. the resamples.
+            means = pd.DataFrame(np.vstack([values.mean(axis=0), values[idx].mean(axis=1)]), columns=COLS)
+            for param, est in estimate(means).items():
+                rows.append(
+                    {
+                        "strength": strength,
+                        "param": param,
+                        "est": est.iloc[0],
+                        "lo": est.iloc[1:].quantile(0.025),
+                        "hi": est.iloc[1:].quantile(0.975),
+                    }
+                )
+        params = pd.DataFrame(rows)
 
-        concept_rows = []
-        for entry in sets:
-            category = entry["category"]
-            for x in entry["concepts"]:
-                base = {f"{key}_0": value for key, value in observe(category, x, None, 0.0).items()}
-                for strength in strengths:
-                    concept_rows.append(
-                        {
-                            "category": category,
-                            "concept": x,
-                            "strength": strength,
-                            **observe(category, x, x, strength),
-                            **base,
-                        }
-                    )
+        # M > 0 holds exactly when p_inc > p_exc, so test the category means of their difference.
+        diff = (categories["pv_inc"] - categories["pv_exc"]).drop(0.0, level="strength")
+        rows = []
+        for strength, values in diff.groupby("strength"):
+            t, p = stats.ttest_1samp(values, 0.0, alternative="greater")
+            rows.append({"strength": strength, "n": len(values), "t": t, "p": p})
+        tests = pd.DataFrame(rows)
 
-        concepts_df = pd.DataFrame(concept_rows)
-
-        prob_cols = [
-            f"{prefix}_{task}{suffix}" for prefix in ["p", "v", "pv"] for task in TASKS for suffix in ["", "_0"]
-        ]
-        # Average conditional probabilities across concepts before estimating category parameters.
-        categories_df = concepts_df.groupby(["strength", "category"], as_index=False)[prob_cols].agg(
-            lambda values: values.mean(skipna=False)
-        )
-        for frame in (concepts_df, categories_df):
-            frame["d"] = 1.0 - frame[[f"v_{task}" for task in TASKS]].mean(axis=1)
-            frame["d_0"] = 1.0 - frame[[f"v_{task}_0" for task in TASKS]].mean(axis=1)
-            frame["d_shift"] = frame["d"] - frame["d_0"]
-            frame["c"] = frame["pv_expexc"]
-            frame["m"] = (frame["pv_inc"] - frame["pv_exc"]) / (1.0 - frame["c"]).replace(0.0, np.nan)
-            frame["a"] = (frame["pv_inc"] - frame["m"]) / (1.0 - frame["m"]).replace(0.0, np.nan)
-            frame["raw_exc_shift"] = frame["p_exc"] - frame["p_exc_0"]
-
-        metric_specs = [
-            ("m", "greater"),
-            ("a", "two-sided"),
-            ("c", "two-sided"),
-            ("d", "two-sided"),
-            ("d_shift", "two-sided"),
-            ("raw_exc_shift", "two-sided"),
-        ]
-        tests_df = pd.DataFrame(
-            [category_test(categories_df, col, s, alt) for s in strengths for col, alt in metric_specs]
-        )
-        concepts_df.to_csv(results_dir / "concepts.csv", index=False)
-        categories_df.to_csv(results_dir / "categories.csv", index=False)
-        tests_df.to_csv(results_dir / "tests.csv", index=False)
+        concepts.to_csv(results_dir / "concepts.csv", index=False)
+        categories.to_csv(results_dir / "categories.csv")
+        params.to_csv(results_dir / "params.csv", index=False)
+        tests.to_csv(results_dir / "tests.csv", index=False)
 
         if cfg.evaluate.report:
             reports = [json.loads(line) for line in (eval_dir / "reports.jsonl").read_text().splitlines()]
@@ -156,7 +157,7 @@ def main(cfg):
                     [{"category": r["category"], "named": float(r["named"][r["steer"]])} for r in sub]
                 )
                 cat_rep = rep_frame.groupby("category").named.mean()
-                cat_m = categories_df[categories_df.strength == strength].set_index("category")["m"].dropna()
+                cat_m = estimate(categories.loc[strength])["m"].dropna()
                 common = cat_rep.index.intersection(cat_m.index)
                 corr = (
                     float(stats.pearsonr(cat_rep.loc[common], cat_m.loc[common]).statistic)
@@ -180,7 +181,7 @@ def main(cfg):
             report_df.to_csv(results_dir / "report_summary.csv", index=False)
             wandb_run.log({"report_summary": wandb.Table(dataframe=report_df)})
 
-        wandb_run.log({"tests": wandb.Table(dataframe=tests_df)})
+        wandb_run.log({"params": wandb.Table(dataframe=params), "tests": wandb.Table(dataframe=tests)})
 
 
 if __name__ == "__main__":

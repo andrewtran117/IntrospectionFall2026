@@ -19,7 +19,7 @@ evaluate:
 analyze:
   experiment_name: ${evaluate.experiment_name}
   evaluate: ${results}/evaluate/${evaluate.experiment_name}/latest
-  alpha: 0.05
+  boot: 10000
 
 plot:
   experiment_name: ${analyze.experiment_name}
